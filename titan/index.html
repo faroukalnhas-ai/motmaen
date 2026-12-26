@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>TITAN FRONT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="TITAN FRONT: قُد جيشك في معارك دبابات وطيران، مجاناً في المتصفح.">
+<meta name="theme-color" content="#0C0F0B">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TITAN FRONT">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0c0f0b;color:#e8e6da;font:17px/1.6 -apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-text-size-adjust:100%}
+#stage{position:fixed;inset:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#front{position:fixed;inset:0;background:#0c0f0b url("cover.jpg?v=519b2cc6fc") center/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:20px max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));text-align:center}
+#front::before{content:"";position:absolute;inset:0;background:linear-gradient(#0c0f0b55,#0c0f0be8 78%)}
+#front>*{position:relative}
+h1{font:800 clamp(34px,8vw,64px)/1 -apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;margin:0;color:#ffc04d;direction:ltr}
+#front p{margin:0;max-width:34em}
+button{font:inherit;font-weight:700;font-size:20px;line-height:1.2;color:#12150f;background:#ffc04d;border:0;border-radius:6px;padding:15px 44px;min-height:52px}
+button:disabled{background:#ffffff26;color:#e8e6da}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#tip{background:#000a;border:1px solid #ffffff30;border-radius:8px;padding:10px 16px;font-size:16px}
+#tip svg{vertical-align:-4px}
+#ask{position:fixed;inset:0;background:#000b;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:max(16px,env(safe-area-inset-top)) 20px}
+#ask[hidden],#turn[hidden],#front[hidden],#tip[hidden]{display:none}
+#ask p{margin:0;direction:ltr}
+#ask input{font-size:20px;padding:12px 14px;width:min(420px,90vw);border-radius:6px;border:1px solid #ffc04d;background:#12150f;color:#fff;-webkit-user-select:text;user-select:text}
+#ask div{display:flex;gap:12px}#ask button{padding:12px 28px;min-height:46px}#ask [type=button]{background:#ffffff26;color:#fff}
+#turn{position:fixed;inset:0;background:#0c0f0bf2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:21px;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="turn" hidden><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#ffc04d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="20" height="11" rx="2"/><path d="M9 5a7 7 0 0 1 8 .5M17 2.500v3.300h-3.300"/></svg><div>لِفّ الموبايل بالعرض<br><span dir="ltr">Turn your phone sideways</span></div></div>
+<div id="front">
+<h1>TITAN FRONT</h1>
+<div id="tip" hidden>لتلعب بكامل الشاشة وبدون إنترنت: اضغط زر المشاركة <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#6db3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14V2M6 5.500 10 1.800l4 3.700M6 9H3.500v11h13V9H14"/></svg> (أو ⋯ وبعدها مشاركة)، بعدين «إضافة إلى الشاشة الرئيسية»</div>
+<p id="say" role="status">عم تتجهز اللعبة...</p>
+<button id="go" disabled>لحظة</button>
+</div>
+<form id="ask" hidden><p></p><input type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" dir="auto"><div><button>تمام</button><button type="button">إلغاء</button></div></form>
+<script>
+const $ = (i) => document.getElementById(i), solo = navigator.standalone === true || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios && !solo) $('tip').hidden = false;
+const touch = matchMedia('(pointer: coarse)').matches; let playing = false;
+const turn = () => { $('turn').hidden = !(playing && touch && innerHeight > innerWidth && $('ask').hidden); }; addEventListener('resize', turn); addEventListener('orientationchange', () => setTimeout(turn, 300));
+const fail = (m) => { $('say').textContent = m; $('go').textContent = 'جرّب مرة تانية'; $('go').disabled = false; $('go').onclick = () => location.reload(); };
+for (const n of ['gesturestart', 'dblclick']) document.addEventListener(n, (e) => e.preventDefault());
+const s = document.createElement('script'); s.src = 'game.js?v=519b2cc6fc'; s.onerror = () => fail('ما قدرت نزّل اللعبة. تأكد من الإنترنت.');
+s.onload = () => { try { if (!localStorage.getItem('titanfront.lang') && /^ar/.test(navigator.language)) localStorage.setItem('titanfront.lang', 'ar'); } catch (e) { }
+  $('say').textContent = 'مجانية بالكامل'; $('go').textContent = 'العب'; $('go').disabled = false;
+  $('go').onclick = async () => { $('go').disabled = true; $A.wake(); try { const f = document.documentElement; if (!ios && touch && f.requestFullscreen) await f.requestFullscreen().catch(() => { }); } catch (e) { } $('front').hidden = true; playing = true; turn();
+    const ok = await $start($('c'), rest).catch((e) => { console.error(e); return false; }); if (!ok) { $('front').hidden = false; playing = false; fail('هالمتصفح ما بيقدر يشغّل اللعبة. بدها iOS 15 أو أحدث.'); } }; };
+document.head.append(s);
+// after the first screen: everything else is fetched quietly, so that the game also opens without the internet
+async function rest() { if (!('serviceWorker' in navigator)) return; try { await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) return; for (const p in $F) { const u = $F[p][0]; if (!(await caches.match(u))) await (await fetch(u)).arrayBuffer(); } } catch (e) { } }
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => { });
+// this page lives in a folder beside another app of ours, whose worker may have kept this page as its own start page: give that back
+(async () => { try { for (const k of await caches.keys()) if (k.startsWith('motmaen-ios-')) { const c = await caches.open(k), u = new URL('../index.html', location.href.split('#')[0].split('?')[0]).href, r = await c.match(u); if (r && (await r.text()).includes('<title>TITAN FRONT')) { const f = await fetch(u, { cache: 'no-store' }); if (f.ok) await c.put(u, f); } } } catch (e) { } })();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+</script>
+</body>
+</html>
