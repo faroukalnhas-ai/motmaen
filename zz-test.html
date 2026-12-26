@@ -219,7 +219,7 @@
   .tsb-btns{display:flex;gap:10px;}
   .tsb-btns .btn{flex:1;}
   .tsb-circle{width:216px;height:216px;border-radius:50%;margin:26px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:2px solid rgba(212,175,106,.75);
+    cursor:pointer;user-select:none;-webkit-user-select:none;border:2px solid rgba(212,175,106,.75);
     background:radial-gradient(circle at 50% 30%,rgba(24,70,59,.9),rgba(10,31,27,.85));
     box-shadow:0 0 34px rgba(212,175,106,.16),0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
     transition:transform .15s ease,box-shadow .2s ease;}
@@ -1052,7 +1052,7 @@ body.gold-on::before{opacity:.085;}
   .st-g-fast{background:radial-gradient(circle at 30% 25%,#5a3c74,#1d1229);}
 
   .st-modal{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;color:#fff;overflow:hidden;
-    background:#0a1f1b;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+    background:#0a1f1b;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
   .st-modal.on{display:flex;animation:stIn .28s cubic-bezier(.22,.61,.36,1);}
   @keyframes stIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
   .st-bg{position:absolute;inset:0;z-index:0;transition:background .5s;}
@@ -1416,6 +1416,7 @@ body.mp-on{overflow:hidden;}
 .mp-hd{top:var(--mp-t);}
 .mp-ft{bottom:8px;height:30px;font-family:'Tajawal',sans-serif;font-size:11px;}
 .mp-ft>span{flex:1;} .mp-ft>span:last-child{text-align:left;}
+.mp-tl{height:30px;padding:0 13px;border-radius:15px;border:1px solid var(--mp-acc);background:none;color:var(--mp-acc);font-family:'Tajawal',sans-serif;font-size:12px;}
 .mp-no{flex:none;position:relative;width:62px;height:30px;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-weight:700;font-size:16px;color:var(--mp-ink);background:none;border:0;padding:0;}
 .mp-no svg{position:absolute;inset:0;width:100%;height:100%;}
 .mp-no b{position:relative;}
@@ -2886,6 +2887,7 @@ body.mp-on #q-audiobar .qab-btn{width:40px;height:40px;}
 
 <script>(function(){var p=new URLSearchParams(location.search),k={motmaen_onboarded_v1:'1',motmaen_ramgift_1448_seen:'1',motmaen_q_mphint:'1',motmaen_q_view:p.get('v')||'page'};for(var i in k)localStorage.setItem(i,k[i]);
 setTimeout(function(){ if(p.get('v')==='scroll') openSurah(2,5); else mpOpen(+p.get('p')||3); },6000);
+if(p.get('t')) setTimeout(function(){var e=__mp.els.get(__mp.cur).querySelectorAll('.mp-a')[+p.get('t')],r=e.getClientRects()[0],o={bubbles:true,isPrimary:true,pointerId:1,clientX:r.x+r.width/2,clientY:r.y+r.height/2};e.dispatchEvent(new PointerEvent('pointerdown',o));e.dispatchEvent(new PointerEvent('pointerup',o));},9500);
 if(p.get('k')) setTimeout(function(){var c=__mp.cur;__mp.turn(__mp.els.get(c),__mp.els.get(c+1),+p.get('k'));},9500);})();</script><script>
 /* v41: صمّام أمان الإقلاع — خارج الموديول عمداً. إذا فشل الموديول لأي سبب:
    إعادة تحميل تلقائية مرة واحدة، وإلا رسالة واضحة بدل الدوران للأبد */
@@ -12299,16 +12301,16 @@ let mi=0; const M=j.v.filter(x=>x[2].length>62&&x[2].length<=120).filter(()=>mi+
 /* ═══════════ v2.5.0 — مصحف الصفحات ═══════════
    صفحاتُ مصحف المدينة وأسطرُه (٦٠٤ صفحات، ١٥ سطراً) من إصدار مجمّع الملك فهد، والنصُّ نصُّ التطبيق نفسُه:
    data/quran/mushaf.json لا يحمل قرآناً، بل بداية كلّ صفحة وعددَ كلمات كلّ سطر وعرضَه.
-   السحبُ لليمين يقلب للصفحة التالية كالمصحف الورقيّ. لمسُ الصفحة يُظهر الأدوات، والضغطُ المطوّل على الآية يفتح تفسيرها. */
+   السحبُ لليمين يقلب للصفحة التالية كالمصحف الورقيّ. لمسُ الآية يفتح تفسيرها، وزرُّ «الأدوات» أسفلَ الصفحة. */
 (()=>{
   const L=(o)=>{ for(const k in o) Object.assign(I18N[k],o[k]); };
   L({
-    ar:{mpPage:'صفحة',mpPages:'صفحات المصحف',mpScroll:'قراءة متّصلة',mpGo:'اذهب إلى صفحة',mpGoAsk:'رقم الصفحة (١ إلى ٦٠٤)',mpRib:'ضع الشريطة',mpRibOn:'الشريطة هنا',mpRibGo:'ارجع إلى الشريطة',mpBig:'خطّ أكبر',mpLines:'أسطر المصحف',mpHizb:'الحزب',mpToday:'قرأت اليوم {n} من صفحات المصحف',mpFrame:'زخرفة الإطار',mpFr1:'المدينة',mpFr2:'دمشق',mpFr3:'الأندلس',mpFr4:'بسيط',mpLook:'المظهر',mpListen:'استمع',mpHint:'<b>اسحب نحو اليمين</b> لتقلب إلى الصفحة التالية.<br><b>المس الصفحة</b> لتظهر الأدوات.<br><b>اضغط مطوّلاً على آية</b> لتفسيرها والاستماع إليها.',mpOk:'بسم الله',mpBack:'رجوع',mpSrc:'ترقيم الصفحات والأسطر: مصحف المدينة النبويّة (مجمّع الملك فهد)'},
-    en:{mpPage:'Page',mpPages:'Mushaf pages',mpScroll:'Continuous reading',mpGo:'Go to page',mpGoAsk:'Page number (1 to 604)',mpRib:'Place ribbon',mpRibOn:'Ribbon is here',mpRibGo:'Back to the ribbon',mpBig:'Larger text',mpLines:'Mushaf lines',mpHizb:'Hizb',mpToday:'Mushaf pages read today: {n}',mpFrame:'Frame ornament',mpFr1:'Madinah',mpFr2:'Damascus',mpFr3:'Andalus',mpFr4:'Simple',mpLook:'Theme',mpListen:'Listen',mpHint:'<b>Swipe right</b> to turn to the next page.<br><b>Tap the page</b> to show the tools.<br><b>Press and hold a verse</b> for its tafsir and audio.',mpOk:'Bismillah',mpBack:'Back',mpSrc:'Page and line numbering: Madinah Mushaf (King Fahd Complex)'},
-    ms:{mpPage:'Halaman',mpPages:'Halaman mushaf',mpScroll:'Bacaan bersambung',mpGo:'Pergi ke halaman',mpGoAsk:'Nombor halaman (1 hingga 604)',mpRib:'Letak penanda',mpRibOn:'Penanda di sini',mpRibGo:'Kembali ke penanda',mpBig:'Teks lebih besar',mpLines:'Baris mushaf',mpHizb:'Hizb',mpToday:'Halaman mushaf dibaca hari ini: {n}',mpFrame:'Hiasan bingkai',mpFr1:'Madinah',mpFr2:'Damsyik',mpFr3:'Andalus',mpFr4:'Ringkas',mpLook:'Tema',mpListen:'Dengar',mpHint:'<b>Leret ke kanan</b> untuk ke halaman seterusnya.<br><b>Sentuh halaman</b> untuk memaparkan alat.<br><b>Tekan lama pada ayat</b> untuk tafsir dan audio.',mpOk:'Bismillah',mpBack:'Kembali',mpSrc:'Penomboran halaman dan baris: Mushaf Madinah (Kompleks Raja Fahd)'},
-    id:{mpPage:'Halaman',mpPages:'Halaman mushaf',mpScroll:'Bacaan bersambung',mpGo:'Buka halaman',mpGoAsk:'Nomor halaman (1 sampai 604)',mpRib:'Pasang pita',mpRibOn:'Pita di sini',mpRibGo:'Kembali ke pita',mpBig:'Teks lebih besar',mpLines:'Baris mushaf',mpHizb:'Hizb',mpToday:'Halaman mushaf dibaca hari ini: {n}',mpFrame:'Hiasan bingkai',mpFr1:'Madinah',mpFr2:'Damaskus',mpFr3:'Andalusia',mpFr4:'Sederhana',mpLook:'Tema',mpListen:'Dengarkan',mpHint:'<b>Geser ke kanan</b> untuk ke halaman berikutnya.<br><b>Ketuk halaman</b> untuk menampilkan alat.<br><b>Tekan lama sebuah ayat</b> untuk tafsir dan audio.',mpOk:'Bismillah',mpBack:'Kembali',mpSrc:'Penomoran halaman dan baris: Mushaf Madinah (Kompleks Raja Fahd)'},
-    tr:{mpPage:'Sayfa',mpPages:'Mushaf sayfaları',mpScroll:'Kesintisiz okuma',mpGo:'Sayfaya git',mpGoAsk:'Sayfa numarası (1–604)',mpRib:'Kurdele koy',mpRibOn:'Kurdele burada',mpRibGo:'Kurdeleye dön',mpBig:'Daha büyük yazı',mpLines:'Mushaf satırları',mpHizb:'Hizip',mpToday:'Bugün okunan mushaf sayfası: {n}',mpFrame:'Çerçeve süsü',mpFr1:'Medine',mpFr2:'Şam',mpFr3:'Endülüs',mpFr4:'Sade',mpLook:'Tema',mpListen:'Dinle',mpHint:'Sonraki sayfa için <b>sağa kaydırın</b>.<br>Araçlar için <b>sayfaya dokunun</b>.<br>Tefsir ve ses için <b>ayete basılı tutun</b>.',mpOk:'Bismillah',mpBack:'Geri',mpSrc:'Sayfa ve satır numaraları: Medine Mushafı (Kral Fahd Kurumu)'},
-    ur:{mpPage:'صفحہ',mpPages:'مصحف کے صفحات',mpScroll:'مسلسل مطالعہ',mpGo:'صفحے پر جائیں',mpGoAsk:'صفحہ نمبر (۱ تا ۶۰۴)',mpRib:'فیتہ رکھیں',mpRibOn:'فیتہ یہاں ہے',mpRibGo:'فیتے پر واپس',mpBig:'بڑا خط',mpLines:'مصحف کی سطریں',mpHizb:'حزب',mpToday:'آج پڑھے گئے مصحف کے صفحات: {n}',mpFrame:'حاشیے کی آرائش',mpFr1:'مدینہ',mpFr2:'دمشق',mpFr3:'اندلس',mpFr4:'سادہ',mpLook:'انداز',mpListen:'سنیں',mpHint:'اگلے صفحے کے لیے <b>دائیں طرف سوائپ کریں</b>۔<br>ٹولز کے لیے <b>صفحے کو چھوئیں</b>۔<br>تفسیر اور تلاوت کے لیے <b>آیت کو دبائے رکھیں</b>۔',mpOk:'بسم اللہ',mpBack:'واپس',mpSrc:'صفحات اور سطروں کی ترتیب: مصحفِ مدینہ (شاہ فہد کمپلیکس)'}
+    ar:{mpPage:'صفحة',mpPages:'صفحات المصحف',mpScroll:'قراءة متّصلة',mpGo:'اذهب إلى صفحة',mpGoAsk:'رقم الصفحة (١ إلى ٦٠٤)',mpRib:'ضع الشريطة',mpRibOn:'الشريطة هنا',mpRibGo:'ارجع إلى الشريطة',mpBig:'خطّ أكبر',mpLines:'أسطر المصحف',mpHizb:'الحزب',mpToday:'قرأت اليوم {n} من صفحات المصحف',mpFrame:'زخرفة الإطار',mpFr1:'المدينة',mpFr2:'دمشق',mpFr3:'الأندلس',mpFr4:'بسيط',mpLook:'المظهر',mpListen:'استمع',mpTools:'الأدوات',mpHint:'<b>اسحب نحو اليمين</b> لتقلب إلى الصفحة التالية.<br><b>المس أيّ آية</b> لتفسيرها والاستماع إليها.<br><b>«الأدوات»</b> أسفل الصفحة للمظهر والشريطة والانتقال.',mpOk:'بسم الله',mpBack:'رجوع',mpSrc:'ترقيم الصفحات والأسطر: مصحف المدينة النبويّة (مجمّع الملك فهد)'},
+    en:{mpPage:'Page',mpPages:'Mushaf pages',mpScroll:'Continuous reading',mpGo:'Go to page',mpGoAsk:'Page number (1 to 604)',mpRib:'Place ribbon',mpRibOn:'Ribbon is here',mpRibGo:'Back to the ribbon',mpBig:'Larger text',mpLines:'Mushaf lines',mpHizb:'Hizb',mpToday:'Mushaf pages read today: {n}',mpFrame:'Frame ornament',mpFr1:'Madinah',mpFr2:'Damascus',mpFr3:'Andalus',mpFr4:'Simple',mpLook:'Theme',mpListen:'Listen',mpTools:'Tools',mpHint:'<b>Swipe right</b> to turn to the next page.<br><b>Tap any verse</b> for its tafsir and audio.<br><b>Tools</b>, below the page: theme, ribbon and go to page.',mpOk:'Bismillah',mpBack:'Back',mpSrc:'Page and line numbering: Madinah Mushaf (King Fahd Complex)'},
+    ms:{mpPage:'Halaman',mpPages:'Halaman mushaf',mpScroll:'Bacaan bersambung',mpGo:'Pergi ke halaman',mpGoAsk:'Nombor halaman (1 hingga 604)',mpRib:'Letak penanda',mpRibOn:'Penanda di sini',mpRibGo:'Kembali ke penanda',mpBig:'Teks lebih besar',mpLines:'Baris mushaf',mpHizb:'Hizb',mpToday:'Halaman mushaf dibaca hari ini: {n}',mpFrame:'Hiasan bingkai',mpFr1:'Madinah',mpFr2:'Damsyik',mpFr3:'Andalus',mpFr4:'Ringkas',mpLook:'Tema',mpListen:'Dengar',mpTools:'Alat',mpHint:'<b>Leret ke kanan</b> untuk ke halaman seterusnya.<br><b>Sentuh mana-mana ayat</b> untuk tafsir dan audio.<br><b>Alat</b> di bawah halaman: tema, penanda dan pergi ke halaman.',mpOk:'Bismillah',mpBack:'Kembali',mpSrc:'Penomboran halaman dan baris: Mushaf Madinah (Kompleks Raja Fahd)'},
+    id:{mpPage:'Halaman',mpPages:'Halaman mushaf',mpScroll:'Bacaan bersambung',mpGo:'Buka halaman',mpGoAsk:'Nomor halaman (1 sampai 604)',mpRib:'Pasang pita',mpRibOn:'Pita di sini',mpRibGo:'Kembali ke pita',mpBig:'Teks lebih besar',mpLines:'Baris mushaf',mpHizb:'Hizb',mpToday:'Halaman mushaf dibaca hari ini: {n}',mpFrame:'Hiasan bingkai',mpFr1:'Madinah',mpFr2:'Damaskus',mpFr3:'Andalusia',mpFr4:'Sederhana',mpLook:'Tema',mpListen:'Dengarkan',mpTools:'Alat',mpHint:'<b>Geser ke kanan</b> untuk ke halaman berikutnya.<br><b>Ketuk ayat mana pun</b> untuk tafsir dan audio.<br><b>Alat</b> di bawah halaman: tema, pita, dan buka halaman.',mpOk:'Bismillah',mpBack:'Kembali',mpSrc:'Penomoran halaman dan baris: Mushaf Madinah (Kompleks Raja Fahd)'},
+    tr:{mpPage:'Sayfa',mpPages:'Mushaf sayfaları',mpScroll:'Kesintisiz okuma',mpGo:'Sayfaya git',mpGoAsk:'Sayfa numarası (1–604)',mpRib:'Kurdele koy',mpRibOn:'Kurdele burada',mpRibGo:'Kurdeleye dön',mpBig:'Daha büyük yazı',mpLines:'Mushaf satırları',mpHizb:'Hizip',mpToday:'Bugün okunan mushaf sayfası: {n}',mpFrame:'Çerçeve süsü',mpFr1:'Medine',mpFr2:'Şam',mpFr3:'Endülüs',mpFr4:'Sade',mpLook:'Tema',mpListen:'Dinle',mpTools:'Araçlar',mpHint:'Sonraki sayfa için <b>sağa kaydırın</b>.<br>Tefsir ve ses için <b>herhangi bir ayete dokunun</b>.<br>Sayfanın altındaki <b>Araçlar</b>: tema, kurdele ve sayfaya git.',mpOk:'Bismillah',mpBack:'Geri',mpSrc:'Sayfa ve satır numaraları: Medine Mushafı (Kral Fahd Kurumu)'},
+    ur:{mpPage:'صفحہ',mpPages:'مصحف کے صفحات',mpScroll:'مسلسل مطالعہ',mpGo:'صفحے پر جائیں',mpGoAsk:'صفحہ نمبر (۱ تا ۶۰۴)',mpRib:'فیتہ رکھیں',mpRibOn:'فیتہ یہاں ہے',mpRibGo:'فیتے پر واپس',mpBig:'بڑا خط',mpLines:'مصحف کی سطریں',mpHizb:'حزب',mpToday:'آج پڑھے گئے مصحف کے صفحات: {n}',mpFrame:'حاشیے کی آرائش',mpFr1:'مدینہ',mpFr2:'دمشق',mpFr3:'اندلس',mpFr4:'سادہ',mpLook:'انداز',mpListen:'سنیں',mpTools:'ٹولز',mpHint:'اگلے صفحے کے لیے <b>دائیں طرف سوائپ کریں</b>۔<br>تفسیر اور تلاوت کے لیے <b>کسی بھی آیت کو چھوئیں</b>۔<br>صفحے کے نیچے <b>ٹولز</b>: انداز، فیتہ اور صفحے پر جانا۔',mpOk:'بسم اللہ',mpBack:'واپس',mpSrc:'صفحات اور سطروں کی ترتیب: مصحفِ مدینہ (شاہ فہد کمپلیکس)'}
   });
   const LS=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } };
   const SS=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
@@ -12388,13 +12390,13 @@ let mi=0; const M=j.v.filter(x=>x[2].length>62&&x[2].length<=120).filter(()=>mi+
     const fr=document.createElement('div'); fr.className='mp-fr'; fr.style.borderImageSource=frameSvg(frame,col.b1,col.b2,col.g); fr.style.borderImageSlice='60'; fr.style.borderImageWidth='12px'; inn.appendChild(fr);
     const tx=document.createElement('div'); tx.className='mp-tx'; inn.appendChild(tx);
     const ft=document.createElement('div'); ft.className='mp-ft';
-    ft.innerHTML='<span>الحزب '+qAr(hz)+'</span><button class="mp-no">'+noSvg(col.a)+'<b>'+qAr(p)+'</b></button><span></span>'; inn.appendChild(ft);
+    ft.innerHTML='<span>الحزب '+qAr(hz)+'</span><button class="mp-no">'+noSvg(col.a)+'<b>'+qAr(p)+'</b></button><span><button class="mp-tl">'+t('mpTools')+'</button></span>'; inn.appendChild(ft);
     const rb=document.createElement('div'); rb.className='mp-rb'; inn.appendChild(rb);
     if(+LS('motmaen_q_ribbon',0)===p) inn.classList.add('rb');
 
     const tw=W-56, th=H-top0-42-60, first=p<3, nl=first?8:15;
     /* مقاسُ الخطّ: يحسمه أعرضُ أسطر الصفحة. والسطرُ الزائدُ قليلاً يُضيَّق وحدَه بدل تصغير الصفحة كلِّها */
-    const mx=Math.max(...P[3])/10, em=first?Math.max(mx,15):Math.max(mx*0.93,15.2);
+    const mx=Math.max(...P[3])/10, em=first?Math.max(mx,13.6):Math.max(mx*0.93,15.2);
     let fs=tw*0.985/em; const lhMax=th/nl; fs=Math.min(fs,lhMax/1.62); const lh=Math.min(lhMax,fs*2.75);
     tx.style.fontSize=fs+'px'; tx.style.lineHeight=lh+'px';
     let li=0, left=P[2][0];
@@ -12408,8 +12410,10 @@ let mi=0; const M=j.v.filter(x=>x[2].length>62&&x[2].length<=120).filter(()=>mi+
       }
       const sg=document.createElement('div'); sg.className='mp-sg'+(big&&!first?' fl':''); tx.appendChild(sg);
       let ln=null, box=null;
-      const pad=i=>{ const w=P[3][i]/10, f=Math.min(1,(tw*0.985/fs)/w); let gap=(tw/fs-w*f)/2;
-        const lastSeg=(i===P[2].length-1)||segEnd; return {f, sp:(first||w<em*0.72)&&!(big&&!first)?Math.max(0,gap-0.35):0}; };
+      /* لا فراغاتٍ واسعة بين الكلمات: السطرُ القصير يكبر خطُّه قليلاً (حتى ٧٪)، ثمّ تتّسع الفراغاتُ بقدرٍ يسير، وما بقي يُوزَّع على الطرفين */
+      const pad=i=>{ const w=P[3][i]/10, F=tw*0.985/fs; let f=Math.min(1,F/w); if(big&&!first) return {f:1,sp:0};
+        if(!first&&f===1) f=Math.min(1.07,F/w);
+        const free=F-w*f, ok=first?0.35*2:(P[2][i])*0.17; return {f, sp:Math.max(0,(free-ok)/2)}; };
       let segEnd=false;
       const spc=w=>{ const x=document.createElement('span'); x.className='mp-sp'; x.style.width=(w*fs)+'px'; return x; };
       let pd=pad(li), fresh=true;
@@ -12421,7 +12425,7 @@ let mi=0; const M=j.v.filter(x=>x[2].length>62&&x[2].length<=120).filter(()=>mi+
           const take=Math.min(left,ws.length-i);
           if(fresh&&pd.sp) A.appendChild(spc(pd.sp));
           fresh=false;
-          const c=document.createElement('span'); if(pd.f<1&&!(big&&!first)) c.style.fontSize=(pd.f*100).toFixed(1)+'%';
+          const c=document.createElement('span'); if(pd.f!==1) c.style.fontSize=(pd.f*100).toFixed(1)+'%';
           qAyahInto(c,ws.slice(i,i+take).join(' '));
           i+=take; left-=take;
           if(i===ws.length){ c.appendChild(document.createTextNode('\u00A0')); const no=document.createElement('span'); no.className='mp-n'; no.textContent=qAr(v.n); c.appendChild(no); }
@@ -12506,7 +12510,7 @@ let mi=0; const M=j.v.filter(x=>x[2].length>62&&x[2].length<=120).filter(()=>mi+
   window.mpNext=()=>flip(1); window.mpPrev=()=>flip(-1);
 
   let g=null, lp=0;
-  book.addEventListener('pointerdown',e=>{ if(busy||!e.isPrimary) return; g={x:e.clientX,y:e.clientY,t:e.timeStamp,d:0,P:null,ay:e.target.closest&&e.target.closest('.mp-a'),no:e.target.closest&&e.target.closest('.mp-no')};
+  book.addEventListener('pointerdown',e=>{ if(busy||!e.isPrimary) return; g={x:e.clientX,y:e.clientY,t:e.timeStamp,d:0,P:null,ay:e.target.closest&&e.target.closest('.mp-a'),no:e.target.closest&&e.target.closest('.mp-no'),tl:e.target.closest&&e.target.closest('.mp-tl')};
     try{ book.setPointerCapture(e.pointerId); }catch(x){}
     clearTimeout(lp); const G=g; lp=setTimeout(()=>{ if(g===G&&!G.d&&G.ay){ g=null; buzz(); openAyah(G.ay); } },480); });
   book.addEventListener('pointermove',e=>{ if(!g||!e.isPrimary) return; const dx=e.clientX-g.x, dy=e.clientY-g.y;
@@ -12521,7 +12525,11 @@ let mi=0; const M=j.v.filter(x=>x[2].length>62&&x[2].length<=120).filter(()=>mi+
     if(G.d>0){ const go=k>0.26||(G.v||0)>0.35; anim(G.P,G.U,k,go?1:0,()=>{ if(go){ cur=to; buzz(); landed(); } else place(); }); }
     else { const go=k<0.72||(G.v||0)<-0.35; anim(G.P,G.U,k,go?0:1,()=>{ if(go){ cur=to; buzz(); landed(); } else place(); }); } };
   book.addEventListener('pointerup',end); book.addEventListener('pointercancel',end);
-  function tap(x,G){ if(G.no){ mpGoAsk(); return; } if(R.classList.contains('ui')){ hideUi(); return; } if(x<W*0.13) flip(1); else if(x>W*0.87) flip(-1); else R.classList.add('ui'); }
+  /* كبسةٌ على الآية = تفسيرُها. وبين السطرين نأخذ أقربَ آية. وما عدا النصّ يُظهر الأدوات */
+  function near(x,y){ for(const d of [0,-9,9,-17,17,-24,24]) for(const h of [0,-12,12]){ const e=document.elementFromPoint(x+h,y+d), a=e&&e.closest&&e.closest('.mp-a'); if(a) return a; } return null; }
+  function tap(x,G){ if(R.classList.contains('ui')){ hideUi(); return; } if(G.no){ mpGoAsk(); return; } if(G.tl){ R.classList.add('ui'); return; }
+    const tx=els.get(cur).querySelector('.mp-tx').getBoundingClientRect(); const a=G.ay||(G.y>tx.top-6&&G.y<tx.bottom+6&&x>tx.left-6&&x<tx.right+6?near(x,G.y):null);
+    if(a) openAyah(a); else R.classList.add('ui'); }
   function hideUi(){ R.classList.remove('ui'); }
   function openAyah(a){ adopt(+a.dataset.s); cls(); qShowTafsir(+a.dataset.i); }
   document.addEventListener('keydown',e=>{ if(!on()) return; if(e.key==='ArrowLeft') flip(1); if(e.key==='ArrowRight') flip(-1); });

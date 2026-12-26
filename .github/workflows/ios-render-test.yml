@@ -3,7 +3,7 @@ on: { push: { branches: [ios-render-test] } }
 permissions: { contents: write }
 jobs:
   shot:
-    strategy: { fail-fast: false, matrix: { os: [macos-14, macos-15, macos-26, macos-15-intel] } }
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -15,7 +15,7 @@ jobs:
           xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b
           sleep 20; mkdir -p shots
           n=0
-          for q in "p=3" "p=3" "p=1" "p=604" "p=255&k=.33" "v=scroll"; do
+          for q in "p=3" "p=3" "p=1" "p=604" "p=255" "p=440" "p=3&t=2"; do
             n=$((n+1)); xcrun simctl openurl $UDID "http://localhost:8790/zz-test.html?$q&n=$n"; sleep 28
             xcrun simctl io $UDID screenshot shots/$n.png
           done
