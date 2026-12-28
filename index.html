@@ -12648,6 +12648,18 @@ let mi=0; const M=j.v.filter(x=>x[2].length>62&&x[2].length<=120).filter(()=>mi+
   setTimeout(()=>{ try{ dcRender(); }catch(e){} },3200);
 })();
 
+/* ═══════════ v2.5.1 — القصصُ أوّلاً ═══════════
+   كرتُ الويدجت كان يدفع القصص إلى أسفل. القصصُ تعود تحت المواقيت مباشرةً، والكرتُ بعدها، ويختفي من الرئيسيّة متى أُضيفت الويدجت (وزرُّها باقٍ في الإعدادات).
+   وتبقى القصصُ ظاهرةً في وضع الخطّ الكبير أيضاً. */
+(()=>{
+  const s=document.createElement('style'); s.textContent='body.senior .st-bar{display:flex!important;} #wg-home.slim{display:none!important;}'; document.head.appendChild(s);
+  const fix=()=>{ try{ const w=$('wg-home'), d=document.querySelector('#'+HOME_SCREEN+' .dc-promo'); if(w&&d&&d.nextElementSibling!==w) d.after(w);
+    const b=$('st-bar'); if(b&&!b.children.length) stRenderBar(); }catch(e){} };
+  const _tr=trRender; trRender=function(){ _tr(); fix(); }; window.trRender=trRender;
+  const h=$(HOME_SCREEN); if(h) new MutationObserver(fix).observe(h.querySelector('.st-bar')?h.querySelector('.st-bar').parentNode:h,{childList:true});
+  setTimeout(fix,1000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(fix,60); });
+})();
+
 /* v41: إشارة اكتمال الإقلاع لصمّام الأمان */
 window.__motmaenReady=true;
 try{ sessionStorage.removeItem('mt_boot_retry'); }catch(e){}
